@@ -1,12 +1,12 @@
 # SecretDNS
 
-**Outil gratuit pour Windows qui contourne la surveillance d'Internet (DPI) grâce au DNS sur HTTPS et à la fragmentation SNI, activé en un seul clic.**
+**Outil gratuit pour Windows et macOS qui contourne la surveillance d'Internet (DPI) grâce au DNS sur HTTPS et à la fragmentation SNI, activé en un seul clic.**
 
 [English](README.md) · [한국어](README.ko.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · Français
 
 > Ce document est une traduction. En cas de différence, la [version coréenne](README.ko.md) fait foi.
 
-![Platform](https://img.shields.io/badge/platform-Windows%2010%20%2F%2011-0078D4)
+![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS-0078D4)
 ![License](https://img.shields.io/badge/license-Freeware-brightgreen)
 [![Download](https://img.shields.io/badge/download-kilho.net-orange)](https://down.kilho.net/secretdns?lang=fr)
 
@@ -30,15 +30,15 @@ SecretDNS n'est pas un VPN. Il ne masque pas votre adresse IP et ne chiffre pas 
 - **Un seul clic** — Il suffit d'appuyer sur le **bouton cadenas** de l'écran d'accueil. Un clic sur l'icône de la zone de notification ou sur le cadenas en haut à droite des Réglages l'active ou le désactive aussi.
 - **DNS sur HTTPS** — Cloudflare par défaut. Ajoutez vos propres serveurs et cochez-en plusieurs ; SecretDNS bascule automatiquement de l'un à l'autre. Un mode **Serveurs** utilise un serveur DNS sans chiffrement (ex. 1.1.1.1).
 - **Aucune modification des paramètres Windows** — Les paramètres DNS de la carte réseau ne sont pas touchés. Aucune trace à l'arrêt, et après une coupure de courant ou un arrêt forcé, un redémarrage remet tout en ordre.
-- **Fragmentation SNI** — Empêche le nom du site d'être exposé dans les connexions HTTPS et HTTP.
+- **Fragmentation SNI** — Empêche le nom du site d'être exposé dans les connexions HTTPS et HTTP. Le réglage par défaut, **Fragment**, ne fragmente que les sites bloqués et envoie le reste tel quel. **Fragmentⓐ** l'applique à tous les sites.
 - **Liste d'exceptions / Liste manuelle** — Choisissez les sites à ne pas fragmenter, ou seulement ceux à fragmenter. Quelque 160 domaines (banques, paiements, portails, jeux …) sont intégrés d'office comme exceptions.
-- **Navigateurs uniquement** — Applique la fragmentation aux seuls navigateurs principaux, sans toucher aux jeux ni aux logiciels professionnels. Activé dès le départ.
+- **Navigateurs uniquement** — Une fois activé, la fragmentation ne s'applique qu'aux navigateurs principaux, sans toucher aux jeux ni aux logiciels professionnels. Désactivé par défaut.
 - **Faux paquet** — Méthode de contournement supplémentaire pour les réseaux où la fragmentation seule ne suffit pas.
 - **Connexion qui ne coupe pas** — Vérifie que le serveur DNS est joignable avant de démarrer ; si le serveur cesse de répondre en cours d'exécution, Internet reste disponible et le fonctionnement reprend automatiquement au retour du serveur. Internet continue de fonctionner après une mise en veille ou un changement de Wi-Fi.
 - **Rapport** — Tableau des domaines et du traitement appliqué (chiffré, fragmenté, texte clair, via serveur …), séparément pour DNS et SNI, dans une fenêtre à part, avec copie dans le presse-papiers.
 - **Proxy mixte** — Seuls les domaines de votre liste passent par un serveur à l'étranger. À utiliser pour les sites bloqués par une erreur 451 que le DNS ne peut contourner ; tout le reste se connecte directement comme d'habitude, sans perte de vitesse.
-- **Démarrage automatique · zone de notification** — Démarrage avec Windows ; fermer la fenêtre la réduit dans la zone de notification.
-- **22 langues** — Suit la langue d'affichage de Windows, ou choisissez-la vous-même dans **Langue** des Réglages.
+- **Démarrage automatique · zone de notification** — Démarrage avec Windows ; fermer la fenêtre la réduit dans la zone de notification (désactivable dans les Réglages).
+- **22 langues** — Suit le format régional de Windows, ou choisissez-la vous-même dans **Langue** des Réglages.
 
 ## Téléchargement / Installation
 
@@ -46,8 +46,9 @@ SecretDNS n'est pas un VPN. Il ne masque pas votre adresse IP et ne chiffre pas 
 |---|---|
 | Installateur | [Télécharger](https://down.kilho.net/secretdns?lang=fr) |
 | Portable (ZIP) | [Télécharger](https://down.kilho.net/secretdns?lang=fr&nosetup) |
+| macOS (.dmg) | [Télécharger](https://down.kilho.net/secretdns?mac) |
 
-L'installateur lance SecretDNS à la fin de l'installation et active **Lancer au démarrage**. Pour la version portable, décompressez le ZIP et lancez `SecretDNS.exe`. Dans les deux cas, SecretDNS demande les **droits d'administrateur**.
+L'installateur lance SecretDNS à la fin de l'installation et active **Lancer au démarrage**. Pour la version portable, décompressez le ZIP et lancez `SecretDNS.exe`. Dans les deux cas, SecretDNS demande les **droits d'administrateur**. Les écrans et menus de ce guide sont ceux de la version Windows.
 
 ## Utilisation
 
@@ -69,28 +70,29 @@ Ce qui est activé se décide dans les **Réglages**, ouverts par le bouton **ro
 | Élément | Rôle |
 |---|---|
 | **Configuration DNS** — Désactivé / Serveurs / DNS sur HTTPS | Comment traiter les requêtes DNS. Le bouton **Serveurs** des lignes Serveurs et DNS sur HTTPS modifie la liste de serveurs correspondante |
-| **Configuration SNI** — Désactivé / Fragment / Fragmentⓜ | Fragmenter tous les sites (sauf la liste d'exceptions) ou seulement ceux de la liste manuelle |
-| Liste **Exception** / **Manuel** | Choisir Fragment affiche la liste d'exceptions juste sous cette ligne ; choisir Fragmentⓜ affiche la liste manuelle sous la sienne. Un domaine par ligne |
+| **Configuration SNI** — Désactivé / Fragment / Fragmentⓐ / Fragmentⓜ | Fragment ne traite que les sites bloqués ; Fragmentⓐ s'applique à tous les sites (sauf la liste d'exceptions) ; Fragmentⓜ seulement à ceux de la liste manuelle |
+| Liste **Exception** / **Manuel** | Choisir Fragmentⓐ affiche la liste d'exceptions juste sous cette ligne ; choisir Fragmentⓜ affiche la liste manuelle sous la sienne. Un domaine par ligne |
 | **Activer le proxy mixte** | Seuls les domaines de la liste passent par un serveur à l'étranger. Une fois coché, la zone de liste apparaît juste en dessous (nécessite un réglage DNS actif) |
 | **Navigateurs uniquement** | Applique la fragmentation et le faux paquet au seul trafic des navigateurs |
 | **Activer le faux paquet** | Méthode de contournement supplémentaire pour les réseaux où la fragmentation ne suffit pas |
 | **Activer le rapport** + **Voir le journal** | Conserve un rapport. **Voir le journal** ouvre la fenêtre du rapport |
 | **Lancer au démarrage** | Démarre dans la zone de notification à l'ouverture de session. S'il était en cours la dernière fois, la protection est aussi activée automatiquement |
-| **Langue** | Langue de l'interface. **Système** suit la langue d'affichage de Windows |
+| **Réduire dans la zone de notification à la fermeture** | Fermer (×) réduit dans la zone de notification. Désactivé, fermer (×) quitte le programme |
+| **Langue** | Langue de l'interface. **Système** suit le format régional de Windows |
 
 **Serveurs DNS** — La liste du côté dont vous avez appuyé sur **Serveurs** (Serveurs ou DNS sur HTTPS) s'affiche sous forme de tableau, avec **Ajouter** · **Modifier** · **Supprimer** en dessous.
 
-**Fenêtre du rapport** — Trois colonnes : **Type** (DNS · SNI · VPN), **Domaine** et **Appliqué**. Chaque ligne identique n'est conservée qu'une fois, et les lignes dont la colonne Appliqué est vide (envoyées sans traitement) sont grisées. **Copier** / **Copier(tout)** copient un texte séparé par des tabulations ; **Effacer** vide la liste. La fenêtre est redimensionnable et, si vous réduisez la fenêtre principale dans la zone de notification puis la rouvrez, la fenêtre du rapport revient avec elle.
+**Fenêtre du rapport** — Trois colonnes : **Type** (DNS · SNI · VPN), **Domaine** et **Appliqué**. Chaque ligne identique n'est conservée qu'une fois, et les lignes dont la colonne Appliqué est vide (envoyées sans traitement) sont grisées. **Copier** / **Copier(tout)** copient un texte séparé par des tabulations ; **Effacer** vide la liste. La fenêtre est redimensionnable (la taille choisie est mémorisée) et, si vous réduisez la fenêtre principale dans la zone de notification puis la rouvrez, la fenêtre du rapport revient avec elle.
 
 **Icône de la zone de notification** — Grise à l'arrêt, dorée en cours d'exécution. Un clic bascule Démarrer/Arrêter. Le menu contextuel contient **SecretDNS** (afficher la fenêtre) · **Démarrer** · **Arrêter** · **Kilho.net** · **Quitter**. Au survol s'affichent la version et l'état actuel.
 
 ### Que faire quand…
 
 **Un site redirige vers une page d'avertissement ou la connexion coupe**
-Avec les réglages par défaut (DNS **Serveurs** ou **DNS sur HTTPS** + SNI **Fragment**), appuyer sur le cadenas suffit dans la plupart des cas. Activez le rapport et visitez le site : la ligne `SNI` doit indiquer **Fragment** et la ligne `DNS`, **Texte clair** ou **DNS sur HTTPS**. Si cela ne fonctionne toujours pas, essayez **Activer le faux paquet** ci-dessous.
+Avec les réglages par défaut (DNS **Serveurs** ou **DNS sur HTTPS** + SNI **Fragment**), appuyer sur le cadenas suffit dans la plupart des cas. Activez le rapport et visitez le site : la ligne `SNI` doit indiquer **Blocage détecté** ou **Fragment** et la ligne `DNS`, **Texte clair** ou **DNS sur HTTPS**. Si cela ne fonctionne toujours pas, essayez **Activer le faux paquet** ci-dessous.
 
 **Un site ne s'ouvre plus après l'activation de SecretDNS (banque, paiement, connexion à un jeu …)**
-Le trafic de ce site ne supporte pas la fragmentation. Dans les Réglages, ajoutez son domaine sur une ligne de la liste **Exception** sous la ligne **Fragment**, puis relancez.
+Le trafic de ce site ne supporte pas la fragmentation. Le réglage par défaut, **Fragment**, ne fragmente que les sites bloqués, c'est donc rare. Si vous utilisez **Fragmentⓐ**, ajoutez le domaine sur une ligne de la liste **Exception** sous cette ligne dans les Réglages, puis relancez.
 - Écrivez-le **en commençant par un point**, comme `.example.com`, pour couvrir `example.com` et tous ses sous-domaines (`www.example.com`, `m.example.com`).
 - Vous pouvez coller l'URL de la barre d'adresse telle quelle : `https://`, `www.` et le chemin final sont retirés automatiquement.
 - La liste est enregistrée quand vous cliquez en dehors de la zone, quittez les Réglages ou démarrez, et s'applique **à partir du prochain démarrage**. Démarrez directement avec le cadenas en haut à droite des Réglages : inutile de revenir à l'écran d'accueil.
@@ -102,28 +104,28 @@ Passez la configuration SNI sur **Fragmentⓜ** : la zone de la liste **Manuel**
 **Chiffrer uniquement le DNS, sans fragmentation**
 Réglez la configuration DNS sur **DNS sur HTTPS** et la configuration SNI sur **Désactivé**. À l'inverse, pour laisser le DNS tel quel et n'utiliser que la fragmentation, réglez DNS sur **Désactivé**. Si les deux sont désactivés, « Aucune fonction à exécuter. » s'affiche.
 
-**« Impossible de se connecter au serveur DNS chiffré (DoH). » s'affiche**
-Certains réseaux d'entreprise ou d'école ont accès à Internet mais n'atteignent pas certains serveurs DoH. Deux solutions :
+**Utiliser le DNS sur HTTPS sur un réseau d'entreprise ou d'école**
+Certains réseaux d'entreprise ou d'école ne laissent ouverts que certains serveurs DoH. Si, dans de rares cas, un message indique au démarrage que le serveur n'a pas pu être joint, l'une de ces solutions vous remet en route aussitôt :
 - Appuyez sur **Serveurs** sur la ligne DNS sur HTTPS et cochez un autre serveur dans la liste (par exemple **cloudflare-dns.com** de la liste par défaut).
 - Ou passez la configuration DNS sur **Serveurs**. Pas de chiffrement, mais vous conservez l'avantage d'utiliser un autre serveur DNS sans modifier les paramètres Windows.
 
 **Utiliser un autre serveur DNS**
 Appuyez sur **Serveurs** sur la ligne **Serveurs** ou **DNS sur HTTPS** de la configuration DNS pour ouvrir la liste de serveurs correspondante.
 - Avec **Ajouter**, saisissez **Nom · Adresse 1 · Adresse 2** (secours, peut rester vide). Les serveurs prennent une adresse IPv4 telle que `8.8.8.8` ; le DoH prend une adresse telle que `https://1.1.1.1/dns-query` ou `https://dns.google/dns-query`.
-- Seuls les serveurs **cochés** sont utilisés. Si vous en cochez plusieurs, le passage à un autre serveur est automatique quand l'un ne répond pas. Si aucun n'est coché, Cloudflare est utilisé.
+- Seuls les serveurs **cochés** sont utilisés. Si vous en cochez plusieurs, le passage à un autre serveur est automatique quand l'un ne répond pas. Si aucun n'est coché, SecretDNS vous demande de choisir un serveur avant de démarrer.
 - La liste par défaut contient Cloudflare (coché) et Google (non coché).
 - Les modifications s'appliquent **à partir du prochain démarrage**.
 
 **Ne pas perturber les jeux ni les logiciels professionnels**
-Laissez **Navigateurs uniquement** activé (il l'est dès le départ). La fragmentation et le faux paquet ne s'appliquent qu'au trafic des navigateurs principaux comme Chrome · Edge · Firefox · Whale ; les autres programmes ne sont pas touchés. Le traitement DNS continue de s'appliquer quel que soit le programme.
-À l'inverse, si un programme autre qu'un navigateur (un gestionnaire de téléchargement, par exemple) a aussi besoin de la fragmentation, désactivez **Navigateurs uniquement**.
+Activez **Navigateurs uniquement** (désactivé par défaut). La fragmentation et le faux paquet ne s'appliquent alors qu'au trafic des navigateurs principaux ; les autres programmes ne sont pas touchés. Le traitement DNS continue de s'appliquer quel que soit le programme.
+Désactivé, les programmes autres que les navigateurs (un gestionnaire de téléchargement, par exemple) sont aussi fragmentés.
 
 **Toujours bloqué malgré la fragmentation**
 Essayez **Activer le faux paquet**. C'est une méthode de contournement supplémentaire pour les équipements d'inspection que la fragmentation seule ne parvient pas à franchir, et elle n'affecte pas la connexion réelle.
 
 **Ouvrir les sites bloqués en ne faisant passer qu'eux par un serveur à l'étranger (Proxy mixte)**
 Dans les pays où la liberté d'Internet n'est pas garantie, un site peut refuser toute connexion venant de ce pays, et le navigateur affiche une **erreur 451** (Unavailable For Legal Reasons). C'est rare dans les pays où Internet est libre. Dans ce cas, ni le chiffrement DNS ni la fragmentation ne l'ouvrent : le blocage repose sur le pays depuis lequel vous vous connectez. Le proxy mixte ne fait passer que ces sites par un serveur d'un autre pays.
-Avec un réglage DNS actif, cochez **Activer le proxy mixte** : une zone de liste apparaît juste en dessous. Saisissez un domaine par ligne (`.example.com`, même règle que la liste d'exceptions) et démarrez.
+Avec un réglage DNS actif, cochez **Activer le proxy mixte** : une zone de liste apparaît juste en dessous. Saisissez un domaine par ligne (`.example.com`, même règle que la liste d'exceptions) et démarrez. Si la liste est vide, SecretDNS vous demande de saisir un domaine avant de démarrer.
 - Seuls les domaines de la liste passent par le serveur à l'étranger ; le reste se connecte directement comme d'habitude. Contrairement à un VPN complet, les autres sites gardent leur vitesse normale.
 - Un serveur est attribué automatiquement à chaque démarrage et, s'il ne répond pas, le suivant est utilisé automatiquement.
 - Dans le rapport, cela apparaît comme type **VPN**, appliqué **Via serveur**.
@@ -134,10 +136,10 @@ Cochez **Lancer au démarrage** (l'installateur l'enregistre déjà). À l'ouver
 Si le Wi-Fi tarde à se connecter après le démarrage, il démarre automatiquement dès que le réseau est disponible.
 
 **Le garder actif après avoir fermé la fenêtre**
-Appuyer sur fermer (×) ne quitte pas mais réduit dans la zone de notification : il n'y a rien à régler. Pour quitter complètement, clic droit sur l'icône → **Quitter** (une confirmation apparaît). Quitter désactive aussi la protection.
+Appuyer sur fermer (×) ne quitte pas mais réduit dans la zone de notification : il n'y a rien à régler. Si vous préférez que fermer (×) quitte directement, désactivez **Réduire dans la zone de notification à la fermeture** dans les Réglages. Pour quitter complètement, clic droit sur l'icône → **Quitter** (une confirmation apparaît). Quitter désactive aussi la protection.
 
 **Changer la langue de l'interface**
-Choisissez-la dans **Langue**, tout en bas des Réglages : l'interface change aussitôt, même en cours d'exécution. Choisissez **Système** pour suivre de nouveau la langue d'affichage de Windows.
+Choisissez-la dans **Langue**, tout en bas des Réglages : l'interface change aussitôt, même en cours d'exécution. Choisissez **Système** pour suivre de nouveau le format régional de Windows.
 
 **Voir comment chaque site est traité en ce moment**
 Activez **Activer le rapport** et ouvrez la fenêtre du rapport avec **Voir le journal**. Les domaines visités pendant l'exécution s'ajoutent ligne par ligne. **Voir le journal** fonctionne aussi en cours d'exécution.
@@ -147,7 +149,8 @@ Activez **Activer le rapport** et ouvrez la fenêtre du rapport avec **Voir le j
 | DNS | **DNS sur HTTPS** | Résolu via le serveur chiffré |
 | DNS | **Texte clair** | Résolu via le serveur indiqué (sans chiffrement) |
 | SNI | **Fragment** | Le nom du site a été envoyé fragmenté |
-| SNI | (vide) | Envoyé sans traitement : le site figure dans la liste d'exceptions |
+| SNI | **Blocage détecté** | Un blocage a été détecté et la connexion a été envoyée en le contournant |
+| SNI | (vide) | Envoyé sans fragmentation (un site non bloqué, ou un site de la liste d'exceptions) |
 | VPN | **Via serveur** | Passé par le serveur à l'étranger via le proxy mixte |
 
 Avec **Copier(tout)**, collez dans le Bloc-notes ou Excel : les colonnes restent séparées.
@@ -171,18 +174,20 @@ Se modifie dans les **Réglages** et s'enregistre immédiatement. La plupart des
 | Configuration SNI | Fragment | Fragment |
 | Liste des serveurs DNS | Serveurs : Cloudflare ✓, Google / DNS sur HTTPS : Cloudflare ✓, cloudflare-dns.com ✓, Google | identique |
 | Activer le proxy mixte | Désactivé | Désactivé |
-| Navigateurs uniquement | Activé | Activé |
+| Navigateurs uniquement | Désactivé | Désactivé |
 | Activer le faux paquet | Désactivé | Désactivé |
 | Activer le rapport | Désactivé | Désactivé |
 | Lancer au démarrage | Activé | Désactivé |
+| Réduire dans la zone de notification à la fermeture | Activé | Activé |
 | Langue | Système | Système |
 
-La langue de l'interface suit la langue d'affichage de Windows (22 langues ; sinon, anglais) et peut être modifiée dans **Langue** des Réglages.
+La langue de l'interface suit le format régional de Windows (22 langues ; sinon, anglais) et peut être modifiée dans **Langue** des Réglages.
 
 ## Configuration requise
 
-- Windows 10 ou Windows 11 (32 et 64 bits)
-- **Droits d'administrateur** — une fenêtre de confirmation apparaît à chaque lancement.
+- Windows 7 SP1 · 8.1 · 10 · 11 (32 et 64 bits)
+- macOS 12 ou version ultérieure (Apple silicon · Intel)
+- **Droits d'administrateur** (Windows) — une fenêtre de confirmation apparaît à chaque lancement.
 - Aucun runtime supplémentaire n'est nécessaire.
 - Connexion Internet — pour la vérification du serveur DNS et les notifications de nouvelle version.
 
