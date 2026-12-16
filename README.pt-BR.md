@@ -16,7 +16,7 @@
 
 Ao abrir um site, o computador envia duas coisas em texto puro: uma **consulta DNS** pedindo o endereço IP do site e o **nome do site (SNI)**, que vai no primeiro pacote de toda conexão HTTPS. Os equipamentos de inspeção (DPI) das operadoras ou administradores de rede leem os dois para saber qual site você está visitando e, se quiserem, cortam a conexão ou redirecionam para uma página de aviso.
 
-O SecretDNS fecha as duas brechas com um único toque no **botão de cadeado**.
+O SecretDNS fecha as duas brechas com um único **botão de cadeado**. No início, só o tratamento de SNI vem ativo; para ativar também o de DNS, escolha o modo que preferir nas configurações.
 
 - **DNS** — Trata as consultas DNS do computador com **criptografia (DoH)** por meio de um servidor como o Cloudflare. As configurações de rede do Windows não são tocadas; por isso, ao parar o programa tudo volta ao normal na hora, e se o computador desligar de repente durante a execução, ao reiniciar a Internet funciona como sempre, sem deixar rastro.
 - **SNI** — **Impede que o nome do site fique exposto aos equipamentos de inspeção** nas conexões HTTPS. A conexão com o site funciona normalmente e, como só a parte do nome é tratada, quase não há perda de velocidade.
@@ -28,7 +28,7 @@ O SecretDNS não é uma VPN. Ele não esconde seu endereço IP nem criptografa t
 ## Principais recursos
 
 - **Um clique** — Basta pressionar o **botão de cadeado** na tela inicial. Um clique no ícone da bandeja ou no cadeado no canto superior direito de Configurações também liga e desliga.
-- **DNS over HTTPS** — Cloudflare por padrão. Adicione seus próprios servidores e marque vários; o SecretDNS alterna entre eles automaticamente. Há também o modo **Servidores**, que usa um servidor DNS sem criptografia (ex.: 1.1.1.1).
+- **DNS over HTTPS** — Ative em **Config. DNS**. O Cloudflare já vem selecionado como servidor. Adicione seus próprios servidores e marque vários; o SecretDNS alterna entre eles automaticamente. Há também o modo **Servidores**, que usa um servidor DNS sem criptografia (ex.: 1.1.1.1).
 - **Sem alterar as configurações do Windows** — As configurações DNS do adaptador de rede não são modificadas. Ao parar não fica rastro, e após queda de energia ou desligamento forçado, tudo volta ao normal ao reiniciar.
 - **Fragmentação SNI** — Impede que o nome do site fique exposto em conexões HTTPS e HTTP. O padrão, **Fragmentar**, fragmenta só os sites que são bloqueados e envia o resto intacto. **Fragmentarⓐ** aplica a todos os sites.
 - **Lista de exceções / Lista manual** — Escolha quais sites não fragmentar, ou apenas quais fragmentar. Cerca de 160 domínios (bancos, pagamentos, portais, jogos …) já vêm integrados como exceções.
@@ -56,7 +56,7 @@ O instalador executa o SecretDNS ao terminar e registra junto **Iniciar com o Wi
 
 1. Abra o SecretDNS. Quando aparecer a janela de permissão de administrador, clique em **Sim**.
 2. Pressione o **botão de cadeado** no centro da tela inicial. Quando o cadeado acende em dourado, está em execução, e o ícone da área de notificação (bandeja) também fica dourado.
-3. Use o navegador normalmente. Não há mais nada a fazer.
+3. Use o navegador normalmente. Não há mais nada a fazer. Para criptografar também o DNS, escolha **DNS over HTTPS** em **Config. DNS** antes de executar.
 4. Para desligar, pressione o cadeado de novo ou clique uma vez no ícone da bandeja. Fechar a janela (×) não encerra o programa; ele vai para a bandeja.
 
 O que fica ligado é definido em **Configurações**, aberto pelo botão de **engrenagem** no canto superior direito. Durante a execução as configurações ficam bloqueadas, então pare antes de alterá-las (**Idioma** e **Ver registro** continuam disponíveis em execução). O cadeado no canto superior direito de Configurações executa e para diretamente, sem precisar voltar à tela inicial.
@@ -89,7 +89,7 @@ O que fica ligado é definido em **Configurações**, aberto pelo botão de **en
 ### O que fazer quando…
 
 **Um site redireciona para uma página de aviso ou a conexão cai**
-Com as configurações padrão (DNS **Servidores** ou **DNS over HTTPS** + SNI **Fragmentar**), basta pressionar o cadeado para resolver a maioria dos casos. Ative o relatório e entre no site: a linha `SNI` deve mostrar **Bloqueio detectado** ou **Fragmentar** e a linha `DNS`, **Texto puro** ou **DNS over HTTPS**. Se ainda não funcionar, experimente **Ativar pacote falso** abaixo.
+Pressione o cadeado com as configurações padrão (SNI **Fragmentar**). Se a página de aviso continuar aparecendo, mude a **Config. DNS** para **DNS over HTTPS** e execute de novo. Ative o relatório e entre no site: a linha `SNI` mostra **Bloqueio detectado** ou **Fragmentar** e, se a Config. DNS estiver ativa, a linha `DNS` mostra **DNS over HTTPS** ou **Texto puro**. Se precisar de mais, experimente **Ativar pacote falso** abaixo.
 
 **Um site parou de abrir depois de ligar o SecretDNS (banco, pagamento, login de jogo …)**
 O tráfego desse site não tolera fragmentação. O padrão, **Fragmentar**, só fragmenta sites bloqueados, então isso é raro. Se você usa **Fragmentarⓐ**, adicione o domínio em uma linha da **lista de exceções**, abaixo dessa linha em Configurações, e execute de novo.
@@ -102,7 +102,7 @@ O tráfego desse site não tolera fragmentação. O padrão, **Fragmentar**, só
 Mude a Config. SNI para **Fragmentarⓜ** e a caixa da **lista manual** aparece abaixo dessa linha. Só os domínios escritos aqui são fragmentados; todo o resto é enviado intacto. Se só um ou dois sites dão problema, esta opção é mais segura. As regras de escrita são as mesmas da lista de exceções e, se a lista estiver vazia, o programa pede que você informe um domínio antes de executar.
 
 **Criptografar só o DNS, sem fragmentação**
-Coloque a Config. DNS em **DNS over HTTPS** e a Config. SNI em **Desativado**. Ao contrário, para deixar o DNS como está e usar só a fragmentação, coloque DNS em **Desativado**. Com os dois desativados aparece "Não há recursos para executar.".
+Coloque a Config. DNS em **DNS over HTTPS** e a Config. SNI em **Desativado**. Ao contrário, para deixar o DNS como está e usar só a fragmentação, mantenha DNS em **Desativado**, o ajuste inicial. Com os dois desativados aparece "Não há recursos para executar.".
 
 **Usar DNS over HTTPS na rede de uma empresa ou escola**
 Algumas redes de empresas ou escolas deixam abertos apenas certos servidores DoH. Se, em raros casos, ao executar aparecer um aviso de que não foi possível conectar ao servidor, qualquer uma destas opções resolve na hora:
@@ -125,7 +125,7 @@ Experimente **Ativar pacote falso**. É um método adicional de desvio para equi
 
 **Abrir sites bloqueados passando só eles por um servidor no exterior (proxy misto)**
 Em países onde a liberdade na Internet não é garantida, um site pode recusar totalmente as conexões vindas daquele país, e o navegador mostra um **erro 451** (Unavailable For Legal Reasons). Isso é raro em países com Internet livre. Nesse caso nem a criptografia DNS nem a fragmentação abrem o site, porque o bloqueio é baseado no país de onde você conecta. O proxy misto faz só esses sites passarem por um servidor de outro país.
-Com uma configuração DNS ativa, marque **Ativar proxy misto** e a caixa da lista aparece logo abaixo. Escreva um domínio por linha (`.example.com`, mesma regra da lista de exceções) e execute. Se a lista estiver vazia, o programa pede que você informe um domínio antes de executar.
+Primeiro ative a Config. DNS (**Servidores** ou **DNS over HTTPS**) e depois marque **Ativar proxy misto** e a caixa da lista aparece logo abaixo. Escreva um domínio por linha (`.example.com`, mesma regra da lista de exceções) e execute. Se a lista estiver vazia, o programa pede que você informe um domínio antes de executar.
 - Só os domínios da lista passam pelo servidor no exterior; o resto conecta diretamente como sempre. Diferente de uma VPN completa, os outros sites mantêm a velocidade normal.
 - O servidor é atribuído automaticamente a cada execução e, se não responder, passa-se automaticamente ao seguinte.
 - No relatório fica como tipo **VPN**, aplicado **Via servidor**.
@@ -170,7 +170,7 @@ Alterada em **Configurações** e salva na hora. A maioria vale **a partir da pr
 
 | Item | Padrão (instalador) | Padrão (portátil) |
 |---|---|---|
-| Config. DNS | Servidores | Servidores |
+| Config. DNS | Desativado | Desativado |
 | Config. SNI | Fragmentar | Fragmentar |
 | Lista de servidores DNS | Servidores: Cloudflare ✓, Google / DNS over HTTPS: Cloudflare ✓, cloudflare-dns.com ✓, Google | igual |
 | Ativar proxy misto | Desligado | Desligado |

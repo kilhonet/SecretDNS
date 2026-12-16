@@ -16,7 +16,7 @@
 
 Lorsque vous ouvrez un site web, l'ordinateur envoie deux choses en clair : une **requête DNS** demandant l'adresse IP du site, et le **nom du site (SNI)** contenu dans le premier paquet de chaque connexion HTTPS. Les équipements d'inspection (DPI) des opérateurs ou des administrateurs réseau lisent ces deux éléments pour savoir quel site vous visitez et, au besoin, coupent la connexion ou vous redirigent vers une page d'avertissement.
 
-SecretDNS bouche ces deux failles d'une seule pression sur le **bouton cadenas**.
+SecretDNS bouche ces deux failles avec un seul **bouton cadenas**. Au départ, seul le traitement du SNI est actif ; pour activer aussi celui du DNS, choisissez le mode voulu dans la configuration.
 
 - **DNS** — Traite les requêtes DNS de l'ordinateur en **chiffré (DoH)** via un serveur tel que Cloudflare. Les paramètres réseau de Windows ne sont jamais modifiés : dès que vous arrêtez le programme, tout revient à la normale, et si l'ordinateur s'éteint brusquement pendant l'exécution, Internet fonctionne comme d'habitude après le redémarrage, sans aucune trace.
 - **SNI** — **Empêche le nom du site d'être exposé aux équipements d'inspection** lors des connexions HTTPS. La connexion au site fonctionne normalement et, seule la partie du nom étant traitée, le ralentissement est quasi nul.
@@ -28,7 +28,7 @@ SecretDNS n'est pas un VPN. Il ne masque pas votre adresse IP et ne chiffre pas 
 ## Fonctionnalités
 
 - **Un seul clic** — Il suffit d'appuyer sur le **bouton cadenas** de l'écran d'accueil. Un clic sur l'icône de la zone de notification ou sur le cadenas en haut à droite des Réglages l'active ou le désactive aussi.
-- **DNS sur HTTPS** — Cloudflare par défaut. Ajoutez vos propres serveurs et cochez-en plusieurs ; SecretDNS bascule automatiquement de l'un à l'autre. Un mode **Serveurs** utilise un serveur DNS sans chiffrement (ex. 1.1.1.1).
+- **DNS sur HTTPS** — S'active dans **Configuration DNS**. Cloudflare est déjà sélectionné comme serveur. Ajoutez vos propres serveurs et cochez-en plusieurs ; SecretDNS bascule automatiquement de l'un à l'autre. Un mode **Serveurs** utilise un serveur DNS sans chiffrement (ex. 1.1.1.1).
 - **Aucune modification des paramètres Windows** — Les paramètres DNS de la carte réseau ne sont pas touchés. Aucune trace à l'arrêt, et après une coupure de courant ou un arrêt forcé, un redémarrage remet tout en ordre.
 - **Fragmentation SNI** — Empêche le nom du site d'être exposé dans les connexions HTTPS et HTTP. Le réglage par défaut, **Fragment**, ne fragmente que les sites bloqués et envoie le reste tel quel. **Fragmentⓐ** l'applique à tous les sites.
 - **Liste d'exceptions / Liste manuelle** — Choisissez les sites à ne pas fragmenter, ou seulement ceux à fragmenter. Quelque 160 domaines (banques, paiements, portails, jeux …) sont intégrés d'office comme exceptions.
@@ -56,7 +56,7 @@ L'installateur lance SecretDNS à la fin de l'installation et active **Lancer au
 
 1. Lancez SecretDNS. Lorsque la fenêtre de droits d'administrateur apparaît, cliquez sur **Oui**.
 2. Appuyez sur le **bouton cadenas** au centre de l'écran d'accueil. Quand le cadenas s'illumine en doré, SecretDNS est en cours d'exécution, et l'icône de la zone de notification devient dorée elle aussi.
-3. Utilisez votre navigateur comme d'habitude. Il n'y a rien d'autre à faire.
+3. Utilisez votre navigateur comme d'habitude. Il n'y a rien d'autre à faire. Pour chiffrer aussi le DNS, choisissez **DNS sur HTTPS** dans **Configuration DNS** avant de démarrer.
 4. Pour désactiver, appuyez de nouveau sur le cadenas ou cliquez une fois sur l'icône de la zone de notification. Fermer la fenêtre (×) ne quitte pas le programme : il est réduit dans la zone de notification.
 
 Ce qui est activé se décide dans les **Réglages**, ouverts par le bouton **roue dentée** en haut à droite. Pendant l'exécution, les réglages sont verrouillés : arrêtez d'abord pour les modifier (**Langue** et **Voir le journal** restent utilisables pendant l'exécution). Le cadenas en haut à droite des Réglages démarre et arrête directement, sans revenir à l'écran d'accueil.
@@ -89,7 +89,7 @@ Ce qui est activé se décide dans les **Réglages**, ouverts par le bouton **ro
 ### Que faire quand…
 
 **Un site redirige vers une page d'avertissement ou la connexion coupe**
-Avec les réglages par défaut (DNS **Serveurs** ou **DNS sur HTTPS** + SNI **Fragment**), appuyer sur le cadenas suffit dans la plupart des cas. Activez le rapport et visitez le site : la ligne `SNI` doit indiquer **Blocage détecté** ou **Fragment** et la ligne `DNS`, **Texte clair** ou **DNS sur HTTPS**. Si cela ne fonctionne toujours pas, essayez **Activer le faux paquet** ci-dessous.
+Appuyez sur le cadenas avec les réglages par défaut (SNI **Fragment**). Si la page d'avertissement s'affiche encore, passez **Configuration DNS** sur **DNS sur HTTPS** et redémarrez la protection. Activez le rapport et visitez le site : la ligne `SNI` indique **Blocage détecté** ou **Fragment** et, si la configuration DNS est active, la ligne `DNS` indique **DNS sur HTTPS** ou **Texte clair**. S'il vous en faut plus, essayez **Activer le faux paquet** ci-dessous.
 
 **Un site ne s'ouvre plus après l'activation de SecretDNS (banque, paiement, connexion à un jeu …)**
 Le trafic de ce site ne supporte pas la fragmentation. Le réglage par défaut, **Fragment**, ne fragmente que les sites bloqués, c'est donc rare. Si vous utilisez **Fragmentⓐ**, ajoutez le domaine sur une ligne de la liste **Exception** sous cette ligne dans les Réglages, puis relancez.
@@ -102,7 +102,7 @@ Le trafic de ce site ne supporte pas la fragmentation. Le réglage par défaut, 
 Passez la configuration SNI sur **Fragmentⓜ** : la zone de la liste **Manuel** apparaît sous cette ligne. Seuls les domaines qui y sont écrits sont fragmentés ; tout le reste est envoyé tel quel. Si seuls un ou deux sites posent problème, c'est l'option la plus sûre. Les règles de saisie sont les mêmes que pour la liste d'exceptions et, si la liste est vide, SecretDNS vous demande de saisir un domaine avant de démarrer.
 
 **Chiffrer uniquement le DNS, sans fragmentation**
-Réglez la configuration DNS sur **DNS sur HTTPS** et la configuration SNI sur **Désactivé**. À l'inverse, pour laisser le DNS tel quel et n'utiliser que la fragmentation, réglez DNS sur **Désactivé**. Si les deux sont désactivés, « Aucune fonction à exécuter. » s'affiche.
+Réglez la configuration DNS sur **DNS sur HTTPS** et la configuration SNI sur **Désactivé**. À l'inverse, pour laisser le DNS tel quel et n'utiliser que la fragmentation, laissez DNS sur **Désactivé**, son réglage initial. Si les deux sont désactivés, « Aucune fonction à exécuter. » s'affiche.
 
 **Utiliser le DNS sur HTTPS sur un réseau d'entreprise ou d'école**
 Certains réseaux d'entreprise ou d'école ne laissent ouverts que certains serveurs DoH. Si, dans de rares cas, un message indique au démarrage que le serveur n'a pas pu être joint, l'une de ces solutions vous remet en route aussitôt :
@@ -125,7 +125,7 @@ Essayez **Activer le faux paquet**. C'est une méthode de contournement supplém
 
 **Ouvrir les sites bloqués en ne faisant passer qu'eux par un serveur à l'étranger (Proxy mixte)**
 Dans les pays où la liberté d'Internet n'est pas garantie, un site peut refuser toute connexion venant de ce pays, et le navigateur affiche une **erreur 451** (Unavailable For Legal Reasons). C'est rare dans les pays où Internet est libre. Dans ce cas, ni le chiffrement DNS ni la fragmentation ne l'ouvrent : le blocage repose sur le pays depuis lequel vous vous connectez. Le proxy mixte ne fait passer que ces sites par un serveur d'un autre pays.
-Avec un réglage DNS actif, cochez **Activer le proxy mixte** : une zone de liste apparaît juste en dessous. Saisissez un domaine par ligne (`.example.com`, même règle que la liste d'exceptions) et démarrez. Si la liste est vide, SecretDNS vous demande de saisir un domaine avant de démarrer.
+Activez d'abord la configuration DNS (**Serveurs** ou **DNS sur HTTPS**), puis cochez **Activer le proxy mixte** : une zone de liste apparaît juste en dessous. Saisissez un domaine par ligne (`.example.com`, même règle que la liste d'exceptions) et démarrez. Si la liste est vide, SecretDNS vous demande de saisir un domaine avant de démarrer.
 - Seuls les domaines de la liste passent par le serveur à l'étranger ; le reste se connecte directement comme d'habitude. Contrairement à un VPN complet, les autres sites gardent leur vitesse normale.
 - Un serveur est attribué automatiquement à chaque démarrage et, s'il ne répond pas, le suivant est utilisé automatiquement.
 - Dans le rapport, cela apparaît comme type **VPN**, appliqué **Via serveur**.
@@ -170,7 +170,7 @@ Se modifie dans les **Réglages** et s'enregistre immédiatement. La plupart des
 
 | Élément | Par défaut (installateur) | Par défaut (portable) |
 |---|---|---|
-| Configuration DNS | Serveurs | Serveurs |
+| Configuration DNS | Désactivé | Désactivé |
 | Configuration SNI | Fragment | Fragment |
 | Liste des serveurs DNS | Serveurs : Cloudflare ✓, Google / DNS sur HTTPS : Cloudflare ✓, cloudflare-dns.com ✓, Google | identique |
 | Activer le proxy mixte | Désactivé | Désactivé |

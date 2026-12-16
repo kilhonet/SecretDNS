@@ -16,7 +16,7 @@ English · [한국어](README.ko.md) · [简体中文](README.zh-CN.md) · [日�
 
 When you open a website, your computer sends two things in plain text: a **DNS query** asking for the site's IP address, and the **site name (SNI)** carried in the first packet of every HTTPS connection. Inspection equipment (DPI) run by ISPs or network administrators reads both to see which site you are visiting, and can cut the connection or redirect you to a warning page.
 
-SecretDNS closes both holes with one press of the **lock button**.
+SecretDNS closes both holes with a single **lock button**. At first only SNI handling is on; choose how to handle DNS in Config to turn that on too.
 
 - **DNS** — Handles your computer's DNS queries over **encrypted DNS (DoH)** with a server such as Cloudflare. Windows network settings are never touched, so the moment you stop the program everything is back to normal — and if the computer shuts down unexpectedly while running, the internet works as usual after a reboot, with nothing left behind.
 - **SNI** — **Keeps the site name from being exposed to inspection equipment** during HTTPS connections. The connection itself works as usual, and because only the name part is handled there is almost no slowdown.
@@ -28,7 +28,7 @@ SecretDNS is not a VPN. It does not hide your IP address or encrypt all traffic 
 ## Features
 
 - **One click** — Just press the **lock button** on the home screen. Clicking the tray icon or the lock at the top right of Config toggles it too.
-- **DNS over HTTPS** — Cloudflare by default. Add your own servers and check several; SecretDNS switches between them automatically. A **Servers** mode uses a plain DNS server (e.g. 1.1.1.1) without encryption.
+- **DNS over HTTPS** — Turn it on under **DNS Config**. Cloudflare is already selected as the server. Add your own servers and check several; SecretDNS switches between them automatically. A **Servers** mode uses a plain DNS server (e.g. 1.1.1.1) without encryption.
 - **No Windows settings changed** — The adapter's DNS settings are never edited. Nothing is left behind when you stop, and after a power cut or forced shutdown a reboot brings everything back to normal.
 - **SNI fragmentation** — Keeps the site name from being exposed in HTTPS and HTTP connections. The default, **Fragment**, fragments only the sites that get blocked and sends the rest untouched. **Fragmentⓐ** applies it to every site.
 - **Exception / Manual lists** — Choose which sites not to fragment, or only which sites to fragment. Some 160 domains (banks, payments, portals, games …) are built in as exceptions.
@@ -56,7 +56,7 @@ The installer launches SecretDNS when it finishes and registers **Run at startup
 
 1. Launch SecretDNS. When the administrator prompt appears, click **Yes**.
 2. Press the **lock button** in the middle of the home screen. When the lock lights up in gold it is running, and the notification‑area (tray) icon turns gold as well.
-3. Use your browser as usual. There is nothing else to do.
+3. Use your browser as usual. There is nothing else to do. To encrypt DNS as well, choose **DNS over HTTPS** under **DNS Config** in Config before you run.
 4. To turn it off, press the lock again or click the tray icon once. Closing the window (×) doesn't quit — it goes to the tray.
 
 What gets turned on is decided in **Config**, opened with the **gear** button at the top right. Settings are locked while running, so stop first to change them (**Language** and **View log** stay available while running). The lock at the top right of Config runs and stops it directly, so you don't need to go back to the home screen.
@@ -89,7 +89,7 @@ What gets turned on is decided in **Config**, opened with the **gear** button at
 ### How do I…
 
 **A site redirects to a warning page or the connection drops**
-With the default settings (DNS **Servers** or **DNS over HTTPS** + SNI **Fragment**), just pressing the lock solves most cases. Enable Report and visit the site: the `SNI` line should say **Block detected** or **Fragment** and the `DNS` line **Plaintext** or **DNS over HTTPS**. If it still doesn't work, try **Enable Fake Packet** below.
+Press the lock with the default settings (SNI **Fragment**). If the warning page still appears, set **DNS Config** to **DNS over HTTPS** in Config and run again. Enable Report and visit the site: the `SNI` line says **Block detected** or **Fragment**, and if DNS Config is on, the `DNS` line says **DNS over HTTPS** or **Plaintext**. If you need more, try **Enable Fake Packet** below.
 
 **A site stopped working after turning SecretDNS on (bank, payment, game login …)**
 That site's traffic doesn't tolerate fragmentation. The default **Fragment** fragments only blocked sites, so this is rare. If you use **Fragmentⓐ**, add the domain as one line to the **Exception** list under that row in Config and run again.
@@ -102,7 +102,7 @@ That site's traffic doesn't tolerate fragmentation. The default **Fragment** fra
 Switch SNI Config to **Fragmentⓜ** and the **Manual** list box appears under that row. Only the domains written here are fragmented; everything else is sent untouched. If only one or two sites give you trouble, this is the safer choice. The rules for writing entries are the same as the exception list, and if the list is empty SecretDNS asks you to enter a domain before running.
 
 **Encrypt DNS only, without fragmentation**
-Set DNS Config to **DNS over HTTPS** and SNI Config to **Disabled**. Conversely, to leave DNS alone and use fragmentation only, set DNS to **Disabled**. With both disabled, "There are no features to execute." appears.
+Set DNS Config to **DNS over HTTPS** and SNI Config to **Disabled**. Conversely, to leave DNS alone and use fragmentation only, keep DNS on **Disabled**, its initial setting. With both disabled, "There are no features to execute." appears.
 
 **Use DNS over HTTPS on an office or school network**
 Some office and school networks leave only certain DoH servers open. If, on rare occasions, a notice says the server could not be reached when you run, either of these gets you going right away:
@@ -125,7 +125,7 @@ Try **Enable Fake Packet**. It is an additional bypass method for inspection equ
 
 **Open blocked sites by routing only them through an overseas server (Mixed Proxy)**
 In countries where internet freedom is not guaranteed, a site may refuse connections coming from that country altogether, and the browser shows a **451 error** (Unavailable For Legal Reasons). This is rarely seen in countries with a free internet. DNS encryption and fragmentation cannot open it — the block is based on the country you connect from. Mixed Proxy sends only those sites through a server in another country.
-With a DNS setting on, check **Enable Mixed Proxy** and a list box appears right below. Write one domain per line (`.example.com`, same rule as the exception list) and run. If the list is empty, SecretDNS asks you to enter a domain before running.
+First turn DNS Config on (**Servers** or **DNS over HTTPS**), then check **Enable Mixed Proxy** and a list box appears right below. Write one domain per line (`.example.com`, same rule as the exception list) and run. If the list is empty, SecretDNS asks you to enter a domain before running.
 - Only listed domains go through the overseas server; everything else connects directly as usual. Unlike a full VPN, other sites keep their normal speed.
 - A server is assigned automatically each time you run, and if one doesn't answer the next server is used automatically.
 - The Report shows type **VPN**, applied **Via server**.
@@ -170,7 +170,7 @@ Changed in **Config** and saved immediately. Most apply **from the next Run**, a
 
 | Item | Default (installer) | Default (portable) |
 |---|---|---|
-| DNS Config | Servers | Servers |
+| DNS Config | Disabled | Disabled |
 | SNI Config | Fragment | Fragment |
 | DNS server list | Servers: Cloudflare ✓, Google / DoH: Cloudflare ✓, cloudflare-dns.com ✓, Google | same |
 | Enable Mixed Proxy | Off | Off |
