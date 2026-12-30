@@ -50,6 +50,8 @@ SecretDNS n'est pas un VPN. Il ne masque pas votre adresse IP et ne chiffre pas 
 
 L'installateur lance SecretDNS à la fin de l'installation et active **Lancer au démarrage**. Pour la version portable, décompressez le ZIP et lancez `SecretDNS.exe`. Dans les deux cas, SecretDNS demande les **droits d'administrateur**. Les écrans et menus de ce guide sont ceux de la version Windows.
 
+Sur téléphone, utilisez [SecretDNS pour Android](https://github.com/kilhonet/SecretDNS-Mobile/blob/main/README.fr.md). Un appui sur le cadenas suffit pour l'activer, et il a aussi son propre navigateur.
+
 ## Utilisation
 
 ### Premiers pas
@@ -202,6 +204,7 @@ SecretDNS est un **freeware**. Utilisez-le gratuitement et sans restriction part
 ## Liens
 
 - Site web : <https://kilho.net/secretdns>
+- SecretDNS pour mobile (Android) : <https://github.com/kilhonet/SecretDNS-Mobile>
 - Forum : <https://kilho.top/forum/qna>
 - X (Twitter) : <https://www.twitter.com/kilhonet>
 

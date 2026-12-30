@@ -50,6 +50,8 @@ SecretDNS 不是 VPN。它不隐藏 IP 地址,也不加密全部流量,只处理
 
 安装版在安装完成后立即运行,并同时注册**开机时运行**。免安装版解压 ZIP 后运行 `SecretDNS.exe` 即可。两者都会请求**管理员权限**。本说明中的界面和菜单以 Windows 版为准。
 
+在手机上请使用 [Android 版 SecretDNS](https://github.com/kilhonet/SecretDNS-Mobile/blob/main/README.zh-CN.md)，点一下锁即可开启，还自带浏览器。
+
 ## 使用方法
 
 ### 快速上手
@@ -202,6 +204,7 @@ SecretDNS 是**免费软件**。公司、家庭、政府机关、学校等任何
 ## 链接
 
 - 官网: <https://kilho.net/secretdns>
+- 手机版 SecretDNS (Android): <https://github.com/kilhonet/SecretDNS-Mobile>
 - 论坛: <https://kilho.top/forum/qna>
 - X (Twitter): <https://www.twitter.com/kilhonet>
 

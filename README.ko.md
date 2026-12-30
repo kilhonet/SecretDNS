@@ -48,6 +48,8 @@
 
 설치판은 설치가 끝나면 바로 실행되며 **부팅시 실행**이 함께 등록됩니다. 무설치판은 ZIP 을 풀고 `SecretDNS.exe` 를 실행하면 됩니다. 어느 쪽이든 **관리자 권한**을 요청합니다. 이 설명서의 화면과 메뉴는 Windows 판을 기준으로 합니다.
 
+휴대폰에서는 [Android용 시크릿DNS](https://github.com/kilhonet/SecretDNS-Mobile/blob/main/README.ko.md)를 씁니다. 자물쇠를 한 번 누르면 켜지고, 앱 안의 브라우저도 들어 있습니다.
+
 ## 사용법
 
 ### 처음 사용하기
@@ -200,6 +202,7 @@ DNS 설정의 **지정서버** 또는 **암호화(DoH)** 줄에 있는 **[서버
 ## 링크
 
 - 웹사이트: <https://kilho.net/secretdns>
+- 모바일 시크릿DNS (Android): <https://github.com/kilhonet/SecretDNS-Mobile>
 - 포럼: <https://kilho.top/forum/qna>
 - X (Twitter): <https://www.twitter.com/kilhonet>
 

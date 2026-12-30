@@ -50,6 +50,8 @@ SecretDNS は VPN ではありません。IP アドレスを隠したり通信�
 
 インストーラー版はインストール完了後すぐに起動し、**起動時に実行**も一緒に登録されます。ポータブル版は ZIP を展開して `SecretDNS.exe` を実行するだけです。どちらも**管理者権限**を要求します。この説明書の画面とメニューは Windows 版を基準にしています。
 
+スマートフォンでは [Android 版 SecretDNS](https://github.com/kilhonet/SecretDNS-Mobile/blob/main/README.ja.md) を使います。錠前を一度タップするだけでオンになり、専用ブラウザーも入っています。
+
 ## 使い方
 
 ### はじめての使い方
@@ -202,6 +204,7 @@ SecretDNS は**フリーウェア**です。会社、自宅、官公庁、学校
 ## リンク
 
 - Web サイト: <https://kilho.net/secretdns>
+- モバイル版 SecretDNS (Android): <https://github.com/kilhonet/SecretDNS-Mobile>
 - フォーラム: <https://kilho.top/forum/qna>
 - X (Twitter): <https://www.twitter.com/kilhonet>
 
